@@ -46,13 +46,16 @@ public class SecurityConfig {
         config.setAllowCredentials(true);
         String frontendUrl = System.getenv("FRONTEND_URL");
         if (frontendUrl != null) {
-            config.setAllowedOrigins(List.of("http://localhost:5173", frontendUrl));
+            // Remove trailing slash if present to ensure exact match
+            if (frontendUrl.endsWith("/")) {
+                frontendUrl = frontendUrl.substring(0, frontendUrl.length() - 1);
+            }
+            config.setAllowedOrigins(List.of("http://localhost:5173", "http://127.0.0.1:5173", frontendUrl));
         } else {
-            config.setAllowedOriginPatterns(List.of(
+            // Default to localhost for development
+            config.setAllowedOrigins(List.of(
                 "http://localhost:5173",
-                "http://127.0.0.1:5173",
-                "http://10.141.110.35:5173",
-                "http://*:5173"
+                "http://127.0.0.1:5173"
             ));
         }
         config.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
