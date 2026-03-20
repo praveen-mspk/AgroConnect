@@ -41,8 +41,13 @@ export function AuthProvider({ children }) {
   };
 
   const logout = async () => {
-    await apiFetch("/auth/logout", { method: "POST" });
-    setUser(null);
+    setUser(null); // Immediate state update
+    localStorage.removeItem("token"); // Clean up old tokens
+    try {
+      await apiFetch("/auth/logout", { method: "POST" });
+    } catch (e) {
+      console.error("Server logout failed", e);
+    }
   };
 
   return (

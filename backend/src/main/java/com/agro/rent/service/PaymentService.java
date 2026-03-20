@@ -49,7 +49,14 @@ public class PaymentService {
             try {
                 Stripe.apiKey = stripeSecretKey;
 
-                String frontendUrl = "http://localhost:5173";
+                String frontendUrl = System.getenv("FRONTEND_URL");
+                if (frontendUrl == null || frontendUrl.isEmpty()) {
+                    frontendUrl = "http://localhost:5173";
+                }
+                // Normalize trailing slash
+                if (frontendUrl.endsWith("/")) {
+                    frontendUrl = frontendUrl.substring(0, frontendUrl.length() - 1);
+                }
 
                 SessionCreateParams params = SessionCreateParams.builder()
                         .addPaymentMethodType(SessionCreateParams.PaymentMethodType.CARD)
